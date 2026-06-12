@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeltyHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button class="active" onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.cta"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-blob1"></div><div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" data-i18n="home.eyebrow"></div>
+      <h1 class="hero-title" data-i18n="home.title"></h1>
+      <p class="hero-desc" data-i18n="home.desc"></p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" onclick="goTo('bmi')" data-i18n="home.btn1"></button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('how-section').scrollIntoView({behavior:'smooth'})" data-i18n="home.btn2"></button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mascot-wrap">
+        <div class="mascot-shadow"></div>
+        <video class="mascot-video" autoplay loop muted playsinline>
+          <source src="mascot_video.mp4" type="video/mp4">
+        </video>
+        <div class="fc fc1">
+          <div class="fc-label" data-i18n="fc.bmi"></div>
+          <div class="fc-val">22.4</div>
+          <div class="fc-sub" data-i18n="fc.bmiSub"></div>
+          <div class="fc-bar"><div class="fc-bar-fill"></div></div>
+        </div>
+        <div class="fc fc2">
+          <div class="fc-label" data-i18n="fc.workout"></div>
+          <div style="font-size:.85rem;font-weight:700;color:var(--dark);margin-top:4px" data-i18n="fc.workoutVal"></div>
+          <div class="fc-sub" data-i18n="fc.workoutSub"></div>
+        </div>
+        <div class="fc fc3">
+          <div class="fc-label" data-i18n="fc.meal"></div>
+          <div class="fc-meal-list">
+            <div class="fc-meal-item"><div class="fc-dot"></div><span data-i18n="fc.meal1"></span></div>
+            <div class="fc-meal-item"><div class="fc-dot"></div><span data-i18n="fc.meal2"></span></div>
+            <div class="fc-meal-item"><div class="fc-dot"></div><span data-i18n="fc.meal3"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how-section">
+  <div style="text-align:center;max-width:1160px;margin:0 auto">
+    <div class="badge badge-orange" style="margin-bottom:1rem" data-i18n="how.badge"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;letter-spacing:-1px;color:var(--dark);margin-bottom:.75rem" data-i18n="how.title"></h2>
+    <p style="font-size:1rem;color:var(--gray-600);max-width:440px;margin:0 auto;line-height:1.7" data-i18n="how.sub"></p>
+  </div>
+  <div class="how-grid">
+    <div class="how-item">
+      <div class="how-icon-wrap">⚖️</div>
+      <div class="how-num" data-i18n="how.step1Num"></div>
+      <div class="how-title" data-i18n="how.step1Title"></div>
+      <p class="how-desc" data-i18n="how.step1Desc"></p>
+    </div>
+    <div class="how-item">
+      <div class="how-icon-wrap">🏋️</div>
+      <div class="how-num" data-i18n="how.step2Num"></div>
+      <div class="how-title" data-i18n="how.step2Title"></div>
+      <p class="how-desc" data-i18n="how.step2Desc"></p>
+    </div>
+    <div class="how-item">
+      <div class="how-icon-wrap">🎯</div>
+      <div class="how-num" data-i18n="how.step3Num"></div>
+      <div class="how-title" data-i18n="how.step3Title"></div>
+      <p class="how-desc" data-i18n="how.step3Desc"></p>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div style="text-align:center;max-width:1160px;margin:0 auto">
+    <div class="badge badge-dark" style="margin-bottom:1rem" data-i18n="feat.badge"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;letter-spacing:-1px;color:var(--dark)" data-i18n="feat.title"></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" onclick="goTo('bmi')">
+      <span class="feat-emoji">⚖️</span>
+      <div class="feat-title" data-i18n="feat.f1Title"></div>
+      <p class="feat-desc" data-i18n="feat.f1Desc"></p>
+      <span class="feat-cta" data-i18n="feat.f1Cta"></span>
+    </div>
+    <div class="feat-card" onclick="goTo('workout')">
+      <span class="feat-emoji">🏋️</span>
+      <div class="feat-title" data-i18n="feat.f2Title"></div>
+      <p class="feat-desc" data-i18n="feat.f2Desc"></p>
+      <span class="feat-cta" data-i18n="feat.f2Cta"></span>
+    </div>
+    <div class="feat-card" onclick="goTo('meal')">
+      <span class="feat-emoji">🥗</span>
+      <div class="feat-title" data-i18n="feat.f3Title"></div>
+      <p class="feat-desc" data-i18n="feat.f3Desc"></p>
+      <span class="feat-cta" data-i18n="feat.f3Cta"></span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="badge badge-orange" style="margin-bottom:1.25rem" data-i18n="cta.badge"></div>
+  <h2 data-i18n="cta.title"></h2>
+  <p data-i18n="cta.sub"></p>
+  <button class="btn btn-primary btn-lg" onclick="goTo('bmi')" data-i18n="cta.btn"></button>
+</section>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ BMI PAGE ══ -->
+<div class="page" id="page-bmi">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button class="active" onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.cta"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-orange" style="margin-bottom:.75rem" data-i18n="bmi.badge"></div>
+    <h1 class="page-title" data-i18n="bmi.title"></h1>
+    <p class="page-sub" data-i18n="bmi.sub"></p>
+  </div>
+</div>
+<section class="section-sm" style="flex:1">
+  <div class="container-xs">
+    <div class="bmi-form-wrap fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="bmi.nameLabel"></label>
+          <input class="form-control" type="text" id="bmi-name" data-i18n-placeholder="bmi.namePlaceholder">
+        </div>
+        <div class="form-group">
+          <label data-i18n="bmi.ageLabel"></label>
+          <input class="form-control" type="number" id="bmi-age" placeholder="25" min="10" max="100">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="bmi.genderLabel"></label>
+        <div class="radio-group" id="gender-group">
+          <div class="radio-option selected" data-val="pria" onclick="selectRadio('gender-group',this)" data-i18n="bmi.male"></div>
+          <div class="radio-option" data-val="wanita" onclick="selectRadio('gender-group',this)" data-i18n="bmi.female"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="bmi.heightLabel"></label>
+          <input class="form-control" type="number" id="bmi-height" placeholder="170" min="100" max="250">
+        </div>
+        <div class="form-group">
+          <label data-i18n="bmi.weightLabel"></label>
+          <input class="form-control" type="number" id="bmi-weight" placeholder="65" min="20" max="300">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="bmi.activityLabel"></label>
+        <div class="radio-group" id="activity-group">
+          <div class="radio-option selected" data-val="sedentary" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act1"></div>
+          <div class="radio-option" data-val="light" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act2"></div>
+          <div class="radio-option" data-val="moderate" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act3"></div>
+          <div class="radio-option" data-val="active" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act4"></div>
+        </div>
+      </div>
+      <div id="bmi-error" style="color:#E84855;font-size:.85rem;margin-bottom:1rem;display:none" data-i18n="bmi.error"></div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="calculateBMI()" data-i18n="bmi.calcBtn"></button>
+    </div>
+  </div>
+</section>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ RESULT PAGE ══ -->
+<div class="page" id="page-result">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.recalc"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<section class="section-sm" style="flex:1;background:var(--cream)">
+  <div class="container-sm fade-up">
+    <div style="background:var(--white);border-radius:var(--r-xl);border:1px solid var(--gray-200);padding:2rem;margin-bottom:1.5rem;text-align:center;box-shadow:var(--sh-sm)">
+      <div style="font-size:.72rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem" data-i18n="result.heading"></div>
+      <div class="bmi-num-big" id="res-bmi-num">—</div>
+      <div class="bmi-cat-text" id="res-bmi-cat">—</div>
+      <div class="bmi-scale-wrap">
+        <div class="bmi-ptr-track"><div class="bmi-ptr-dot" id="bmi-ptr"></div></div>
+        <div class="bmi-scale"><div class="bs-k"></div><div class="bs-n"></div><div class="bs-g"></div><div class="bs-o"></div></div>
+        <div class="bmi-scale-labels">
+          <span data-i18n="result.scaleUnder"></span>
+          <span style="text-align:center" data-i18n="result.scaleNormal"></span>
+          <span style="text-align:center" data-i18n="result.scaleOver"></span>
+          <span style="text-align:right" data-i18n="result.scaleObese"></span>
+        </div>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card"><div class="metric-val" id="res-ideal">—</div><div class="metric-label" data-i18n="result.idealLabel"></div></div>
+      <div class="metric-card"><div class="metric-val" id="res-kalori">—</div><div class="metric-label" data-i18n="result.calorieLabel"></div></div>
+      <div class="metric-card"><div class="metric-val" id="res-selisih">—</div><div class="metric-label" id="res-selisih-lbl"></div></div>
+    </div>
+    <div class="tips-box">
+      <div class="tips-title">💡 <span data-i18n="result.tipsTitle"></span></div>
+      <ul class="tips-list" id="res-tips"></ul>
+    </div>
+    <div class="goal-section">
+      <div class="goal-title" data-i18n="result.goalTitle"></div>
+      <p class="goal-sub" data-i18n="result.goalSub"></p>
+      <div class="radio-group" id="goal-group">
+        <div class="radio-option selected" data-val="turun" onclick="selectRadio('goal-group',this)" data-i18n="result.goalLose"></div>
+        <div class="radio-option" data-val="naik" onclick="selectRadio('goal-group',this)" data-i18n="result.goalGain"></div>
+        <div class="radio-option" data-val="jaga" onclick="selectRadio('goal-group',this)" data-i18n="result.goalMaintain"></div>
+        <div class="radio-option" data-val="sehat" onclick="selectRadio('goal-group',this)" data-i18n="result.goalHealthy"></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="setGoalAndGo('workout')" data-i18n="result.btnWorkout"></button>
+      <button class="btn btn-dark" style="flex:1" onclick="setGoalAndGo('meal')" data-i18n="result.btnMeal"></button>
+      <button class="btn btn-outline" onclick="goTo('bmi')" data-i18n="result.btnRecalc"></button>
+    </div>
+  </div>
+</section>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ WORKOUT PAGE ══ -->
+<div class="page" id="page-workout">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button class="active" onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.update"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-teal" style="margin-bottom:.75rem" data-i18n="wo.badge"></div>
+    <h1 class="page-title" data-i18n="wo.title"></h1>
+    <p class="page-sub" data-i18n="wo.sub"></p>
+  </div>
+</div>
+<div style="padding:1.25rem 2.5rem;border-bottom:1px solid var(--gray-200);background:var(--white)">
+  <div class="cat-filter" id="wo-cat-filter">
+    <div class="cat-chip active" data-cat="semua" onclick="filterWo('semua',this)" data-i18n="wo.catAll"></div>
+    <div class="cat-chip" data-cat="kurus" onclick="filterWo('kurus',this)" data-i18n="wo.catBulk"></div>
+    <div class="cat-chip" data-cat="normal" onclick="filterWo('normal',this)" data-i18n="wo.catMaint"></div>
+    <div class="cat-chip" data-cat="gemuk" onclick="filterWo('gemuk',this)" data-i18n="wo.catBurn"></div>
+    <div class="cat-chip" data-cat="obese" onclick="filterWo('obese',this)" data-i18n="wo.catBeginner"></div>
+    <div class="cat-chip" data-cat="kardio" onclick="filterWo('kardio',this)" data-i18n="wo.catCardio"></div>
+    <div class="cat-chip" data-cat="beban" onclick="filterWo('beban',this)" data-i18n="wo.catStrength"></div>
+  </div>
+  <div class="bmi-banner" id="wo-banner" style="display:none">
+    <div style="font-size:1.3rem">📊</div>
+    <div class="bmi-banner-info"><div class="bb-title" id="wo-banner-title"></div><div class="bb-sub" data-i18n="wo.bannerSub"></div></div>
+    <button class="btn btn-outline" style="padding:.4rem .9rem;font-size:.78rem" onclick="goTo('bmi')" data-i18n="wo.bannerBtn"></button>
+  </div>
+</div>
+<div class="wo-layout" style="flex:1">
+  <div class="wo-sidebar">
+    <div class="wo-sidebar-title" data-i18n="wo.sidebarTitle"></div>
+    <div class="wo-list" id="wo-list"></div>
+  </div>
+  <div class="wo-detail" id="wo-detail">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--gray-400);text-align:center;padding:3rem">
+      <div style="font-size:3rem;margin-bottom:1rem">👈</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gray-400)" data-i18n="wo.emptyTitle"></div>
+      <div style="font-size:.85rem;margin-top:.4rem" data-i18n="wo.emptySub"></div>
+    </div>
+  </div>
+</div>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ MEAL PAGE ══ -->
+<div class="page" id="page-meal">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button class="active" onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.update"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-teal" style="margin-bottom:.75rem" data-i18n="meal.badge"></div>
+    <h1 class="page-title" data-i18n="meal.title"></h1>
+    <p class="page-sub" data-i18n="meal.sub"></p>
+  </div>
+</div>
+<div class="meal-section">
+  <div class="meal-container">
+    <div class="bmi-banner" id="meal-banner" style="display:none;margin-bottom:1.25rem">
+      <div style="font-size:1.3rem">🥗</div>
+      <div class="bmi-banner-info"><div class="bb-title" id="meal-banner-title"></div><div class="bb-sub" data-i18n="meal.bannerSub"></div></div>
+      <button class="btn btn-outline" style="padding:.4rem .9rem;font-size:.78rem" onclick="goTo('bmi')" data-i18n="wo.bannerBtn"></button>
+    </div>
+    <div class="cat-filter" id="meal<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeltyHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button class="active" onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.cta"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-blob1"></div><div class="hero-blob2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow" data-i18n="home.eyebrow"></div>
+      <h1 class="hero-title" data-i18n="home.title"></h1>
+      <p class="hero-desc" data-i18n="home.desc"></p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" onclick="goTo('bmi')" data-i18n="home.btn1"></button>
+        <button class="btn btn-outline btn-lg" onclick="document.getElementById('how-section').scrollIntoView({behavior:'smooth'})" data-i18n="home.btn2"></button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mascot-wrap">
+        <div class="mascot-shadow"></div>
+        <video class="mascot-video" autoplay loop muted playsinline>
+          <source src="mascot_video.mp4" type="video/mp4">
+        </video>
+        <div class="fc fc1">
+          <div class="fc-label" data-i18n="fc.bmi"></div>
+          <div class="fc-val">22.4</div>
+          <div class="fc-sub" data-i18n="fc.bmiSub"></div>
+          <div class="fc-bar"><div class="fc-bar-fill"></div></div>
+        </div>
+        <div class="fc fc2">
+          <div class="fc-label" data-i18n="fc.workout"></div>
+          <div style="font-size:.85rem;font-weight:700;color:var(--dark);margin-top:4px" data-i18n="fc.workoutVal"></div>
+          <div class="fc-sub" data-i18n="fc.workoutSub"></div>
+        </div>
+        <div class="fc fc3">
+          <div class="fc-label" data-i18n="fc.meal"></div>
+          <div class="fc-meal-list">
+            <div class="fc-meal-item"><div class="fc-dot"></div><span data-i18n="fc.meal1"></span></div>
+            <div class="fc-meal-item"><div class="fc-dot"></div><span data-i18n="fc.meal2"></span></div>
+            <div class="fc-meal-item"><div class="fc-dot"></div><span data-i18n="fc.meal3"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how-section">
+  <div style="text-align:center;max-width:1160px;margin:0 auto">
+    <div class="badge badge-orange" style="margin-bottom:1rem" data-i18n="how.badge"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;letter-spacing:-1px;color:var(--dark);margin-bottom:.75rem" data-i18n="how.title"></h2>
+    <p style="font-size:1rem;color:var(--gray-600);max-width:440px;margin:0 auto;line-height:1.7" data-i18n="how.sub"></p>
+  </div>
+  <div class="how-grid">
+    <div class="how-item">
+      <div class="how-icon-wrap">⚖️</div>
+      <div class="how-num" data-i18n="how.step1Num"></div>
+      <div class="how-title" data-i18n="how.step1Title"></div>
+      <p class="how-desc" data-i18n="how.step1Desc"></p>
+    </div>
+    <div class="how-item">
+      <div class="how-icon-wrap">🏋️</div>
+      <div class="how-num" data-i18n="how.step2Num"></div>
+      <div class="how-title" data-i18n="how.step2Title"></div>
+      <p class="how-desc" data-i18n="how.step2Desc"></p>
+    </div>
+    <div class="how-item">
+      <div class="how-icon-wrap">🎯</div>
+      <div class="how-num" data-i18n="how.step3Num"></div>
+      <div class="how-title" data-i18n="how.step3Title"></div>
+      <p class="how-desc" data-i18n="how.step3Desc"></p>
+    </div>
+  </div>
+</section>
+
+<section class="features-section">
+  <div style="text-align:center;max-width:1160px;margin:0 auto">
+    <div class="badge badge-dark" style="margin-bottom:1rem" data-i18n="feat.badge"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;letter-spacing:-1px;color:var(--dark)" data-i18n="feat.title"></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" onclick="goTo('bmi')">
+      <span class="feat-emoji">⚖️</span>
+      <div class="feat-title" data-i18n="feat.f1Title"></div>
+      <p class="feat-desc" data-i18n="feat.f1Desc"></p>
+      <span class="feat-cta" data-i18n="feat.f1Cta"></span>
+    </div>
+    <div class="feat-card" onclick="goTo('workout')">
+      <span class="feat-emoji">🏋️</span>
+      <div class="feat-title" data-i18n="feat.f2Title"></div>
+      <p class="feat-desc" data-i18n="feat.f2Desc"></p>
+      <span class="feat-cta" data-i18n="feat.f2Cta"></span>
+    </div>
+    <div class="feat-card" onclick="goTo('meal')">
+      <span class="feat-emoji">🥗</span>
+      <div class="feat-title" data-i18n="feat.f3Title"></div>
+      <p class="feat-desc" data-i18n="feat.f3Desc"></p>
+      <span class="feat-cta" data-i18n="feat.f3Cta"></span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="badge badge-orange" style="margin-bottom:1.25rem" data-i18n="cta.badge"></div>
+  <h2 data-i18n="cta.title"></h2>
+  <p data-i18n="cta.sub"></p>
+  <button class="btn btn-primary btn-lg" onclick="goTo('bmi')" data-i18n="cta.btn"></button>
+</section>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ BMI PAGE ══ -->
+<div class="page" id="page-bmi">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button class="active" onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.cta"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-orange" style="margin-bottom:.75rem" data-i18n="bmi.badge"></div>
+    <h1 class="page-title" data-i18n="bmi.title"></h1>
+    <p class="page-sub" data-i18n="bmi.sub"></p>
+  </div>
+</div>
+<section class="section-sm" style="flex:1">
+  <div class="container-xs">
+    <div class="bmi-form-wrap fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="bmi.nameLabel"></label>
+          <input class="form-control" type="text" id="bmi-name" data-i18n-placeholder="bmi.namePlaceholder">
+        </div>
+        <div class="form-group">
+          <label data-i18n="bmi.ageLabel"></label>
+          <input class="form-control" type="number" id="bmi-age" placeholder="25" min="10" max="100">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="bmi.genderLabel"></label>
+        <div class="radio-group" id="gender-group">
+          <div class="radio-option selected" data-val="pria" onclick="selectRadio('gender-group',this)" data-i18n="bmi.male"></div>
+          <div class="radio-option" data-val="wanita" onclick="selectRadio('gender-group',this)" data-i18n="bmi.female"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="bmi.heightLabel"></label>
+          <input class="form-control" type="number" id="bmi-height" placeholder="170" min="100" max="250">
+        </div>
+        <div class="form-group">
+          <label data-i18n="bmi.weightLabel"></label>
+          <input class="form-control" type="number" id="bmi-weight" placeholder="65" min="20" max="300">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="bmi.activityLabel"></label>
+        <div class="radio-group" id="activity-group">
+          <div class="radio-option selected" data-val="sedentary" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act1"></div>
+          <div class="radio-option" data-val="light" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act2"></div>
+          <div class="radio-option" data-val="moderate" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act3"></div>
+          <div class="radio-option" data-val="active" onclick="selectRadio('activity-group',this)" data-i18n="bmi.act4"></div>
+        </div>
+      </div>
+      <div id="bmi-error" style="color:#E84855;font-size:.85rem;margin-bottom:1rem;display:none" data-i18n="bmi.error"></div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="calculateBMI()" data-i18n="bmi.calcBtn"></button>
+    </div>
+  </div>
+</section>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ RESULT PAGE ══ -->
+<div class="page" id="page-result">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.recalc"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<section class="section-sm" style="flex:1;background:var(--cream)">
+  <div class="container-sm fade-up">
+    <div style="background:var(--white);border-radius:var(--r-xl);border:1px solid var(--gray-200);padding:2rem;margin-bottom:1.5rem;text-align:center;box-shadow:var(--sh-sm)">
+      <div style="font-size:.72rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem" data-i18n="result.heading"></div>
+      <div class="bmi-num-big" id="res-bmi-num">—</div>
+      <div class="bmi-cat-text" id="res-bmi-cat">—</div>
+      <div class="bmi-scale-wrap">
+        <div class="bmi-ptr-track"><div class="bmi-ptr-dot" id="bmi-ptr"></div></div>
+        <div class="bmi-scale"><div class="bs-k"></div><div class="bs-n"></div><div class="bs-g"></div><div class="bs-o"></div></div>
+        <div class="bmi-scale-labels">
+          <span data-i18n="result.scaleUnder"></span>
+          <span style="text-align:center" data-i18n="result.scaleNormal"></span>
+          <span style="text-align:center" data-i18n="result.scaleOver"></span>
+          <span style="text-align:right" data-i18n="result.scaleObese"></span>
+        </div>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-card"><div class="metric-val" id="res-ideal">—</div><div class="metric-label" data-i18n="result.idealLabel"></div></div>
+      <div class="metric-card"><div class="metric-val" id="res-kalori">—</div><div class="metric-label" data-i18n="result.calorieLabel"></div></div>
+      <div class="metric-card"><div class="metric-val" id="res-selisih">—</div><div class="metric-label" id="res-selisih-lbl"></div></div>
+    </div>
+    <div class="tips-box">
+      <div class="tips-title">💡 <span data-i18n="result.tipsTitle"></span></div>
+      <ul class="tips-list" id="res-tips"></ul>
+    </div>
+    <div class="goal-section">
+      <div class="goal-title" data-i18n="result.goalTitle"></div>
+      <p class="goal-sub" data-i18n="result.goalSub"></p>
+      <div class="radio-group" id="goal-group">
+        <div class="radio-option selected" data-val="turun" onclick="selectRadio('goal-group',this)" data-i18n="result.goalLose"></div>
+        <div class="radio-option" data-val="naik" onclick="selectRadio('goal-group',this)" data-i18n="result.goalGain"></div>
+        <div class="radio-option" data-val="jaga" onclick="selectRadio('goal-group',this)" data-i18n="result.goalMaintain"></div>
+        <div class="radio-option" data-val="sehat" onclick="selectRadio('goal-group',this)" data-i18n="result.goalHealthy"></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-primary" style="flex:1" onclick="setGoalAndGo('workout')" data-i18n="result.btnWorkout"></button>
+      <button class="btn btn-dark" style="flex:1" onclick="setGoalAndGo('meal')" data-i18n="result.btnMeal"></button>
+      <button class="btn btn-outline" onclick="goTo('bmi')" data-i18n="result.btnRecalc"></button>
+    </div>
+  </div>
+</section>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ WORKOUT PAGE ══ -->
+<div class="page" id="page-workout">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button class="active" onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.update"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-teal" style="margin-bottom:.75rem" data-i18n="wo.badge"></div>
+    <h1 class="page-title" data-i18n="wo.title"></h1>
+    <p class="page-sub" data-i18n="wo.sub"></p>
+  </div>
+</div>
+<div style="padding:1.25rem 2.5rem;border-bottom:1px solid var(--gray-200);background:var(--white)">
+  <div class="cat-filter" id="wo-cat-filter">
+    <div class="cat-chip active" data-cat="semua" onclick="filterWo('semua',this)" data-i18n="wo.catAll"></div>
+    <div class="cat-chip" data-cat="kurus" onclick="filterWo('kurus',this)" data-i18n="wo.catBulk"></div>
+    <div class="cat-chip" data-cat="normal" onclick="filterWo('normal',this)" data-i18n="wo.catMaint"></div>
+    <div class="cat-chip" data-cat="gemuk" onclick="filterWo('gemuk',this)" data-i18n="wo.catBurn"></div>
+    <div class="cat-chip" data-cat="obese" onclick="filterWo('obese',this)" data-i18n="wo.catBeginner"></div>
+    <div class="cat-chip" data-cat="kardio" onclick="filterWo('kardio',this)" data-i18n="wo.catCardio"></div>
+    <div class="cat-chip" data-cat="beban" onclick="filterWo('beban',this)" data-i18n="wo.catStrength"></div>
+  </div>
+  <div class="bmi-banner" id="wo-banner" style="display:none">
+    <div style="font-size:1.3rem">📊</div>
+    <div class="bmi-banner-info"><div class="bb-title" id="wo-banner-title"></div><div class="bb-sub" data-i18n="wo.bannerSub"></div></div>
+    <button class="btn btn-outline" style="padding:.4rem .9rem;font-size:.78rem" onclick="goTo('bmi')" data-i18n="wo.bannerBtn"></button>
+  </div>
+</div>
+<div class="wo-layout" style="flex:1">
+  <div class="wo-sidebar">
+    <div class="wo-sidebar-title" data-i18n="wo.sidebarTitle"></div>
+    <div class="wo-list" id="wo-list"></div>
+  </div>
+  <div class="wo-detail" id="wo-detail">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--gray-400);text-align:center;padding:3rem">
+      <div style="font-size:3rem;margin-bottom:1rem">👈</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--gray-400)" data-i18n="wo.emptyTitle"></div>
+      <div style="font-size:.85rem;margin-top:.4rem" data-i18n="wo.emptySub"></div>
+    </div>
+  </div>
+</div>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ MEAL PAGE ══ -->
+<div class="page" id="page-meal">
+<nav>
+  <div class="nav-logo" onclick="goTo('home')"><span class="h1">Helty</span><span class="h2">Hub</span></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <button onclick="goTo('home')" data-i18n="nav.home"></button>
+      <button onclick="goTo('bmi')" data-i18n="nav.bmi"></button>
+      <button onclick="goTo('workout')" data-i18n="nav.workout"></button>
+      <button class="active" onclick="goTo('meal')" data-i18n="nav.meal"></button>
+      <button class="nav-cta" onclick="goTo('bmi')" data-i18n="nav.update"></button>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('id')">🇮🇩 ID</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+    </div>
+  </div>
+</nav>
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="badge badge-teal" style="margin-bottom:.75rem" data-i18n="meal.badge"></div>
+    <h1 class="page-title" data-i18n="meal.title"></h1>
+    <p class="page-sub" data-i18n="meal.sub"></p>
+  </div>
+</div>
+<div class="meal-section">
+  <div class="meal-container">
+    <div class="bmi-banner" id="meal-banner" style="display:none;margin-bottom:1.25rem">
+      <div style="font-size:1.3rem">🥗</div>
+      <div class="bmi-banner-info"><div class="bb-title" id="meal-banner-title"></div><div class="bb-sub" data-i18n="meal.bannerSub"></div></div>
+      <button class="btn btn-outline" style="padding:.4rem .9rem;font-size:.78rem" onclick="goTo('bmi')" data-i18n="wo.bannerBtn"></button>
+    </div>
+    <div class="cat-filter" id="meal-filter" style="margin-bottom:1.5rem">
+      <div class="cat-chip active" data-cat="semua" onclick="filterMeal('semua',this)" data-i18n="meal.catAll"></div>
+      <div class="cat-chip" data-cat="sarapan" onclick="filterMeal('sarapan',this)" data-i18n="meal.catBreakfast"></div>
+      <div class="cat-chip" data-cat="makan-siang" onclick="filterMeal('makan-siang',this)" data-i18n="meal.catLunch"></div>
+      <div class="cat-chip" data-cat="makan-malam" onclick="filterMeal('makan-malam',this)" data-i18n="meal.catDinner"></div>
+      <div class="cat-chip" data-cat="snack" onclick="filterMeal('snack',this)" data-i18n="meal.catSnack"></div>
+      <div class="cat-chip" data-cat="diet" onclick="filterMeal('diet',this)" data-i18n="meal.catLowCal"></div>
+      <div class="cat-chip" data-cat="bulking" onclick="filterMeal('bulking',this)" data-i18n="meal.catHighPro"></div>
+    </div>
+    <div class="meal-grid" id="meal-grid"></div>
+  </div>
+</div>
+<footer><strong>HeltyHub</strong> — <span data-i18n="footer.text"></span></footer>
+</div>
+
+<!-- ══ VIDEO MODAL ══ -->
+<div class="video-modal-overlay" id="video-modal-overlay" onclick="closeVideoModal(event)">
+  <div class="video-modal">
+    <div class="video-modal-header">
+      <div class="video-modal-title" id="modal-title">▶ Contoh Gerakan</div>
+      <button class="video-modal-close" onclick="closeVideoModal()">✕</button>
+    </div>
+    <div class="video-modal-body" id="modal-body"></div>
+    <div class="video-modal-footer">
+      <span>💡</span>
+      <span id="modal-tip"></span>
+    </div>
+  </div>
+</div>
+
+
+
+<script src="app.js"></script>
+</body>
+</html>
